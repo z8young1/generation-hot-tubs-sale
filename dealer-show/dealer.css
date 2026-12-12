@@ -1,0 +1,281 @@
+/* ============================================================
+   Generation Hot Tubs dealer show pages: additions to ../styles.css
+   Same tokens, fonts, buttons, bands, burst and tickets as the Factory Sale pages.
+   Only what the dealer pages need on top lives here.
+   ============================================================ */
+
+main [id] { scroll-margin-top: 84px; }
+.topbar .phone { display: inline-flex; align-items: center; min-height: 44px; }
+.foot a { display: inline-block; padding: 12px 2px; }
+.foot .wrap > span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+
+/* ---------- Hero ---------- */
+.dhero .hero-grid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-areas: "eyebrow photo" "dates photo" "copy photo";
+  column-gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.dhero .hero-grid > .hero-photo { grid-area: photo; align-self: center; }
+@media (max-width: 880px) {
+  .dhero .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eyebrow" "dates" "copy" "photo"; }
+  .dhero .hero-grid > .eyebrow { align-self: start; }
+}
+.dhero .h-display { font-size: clamp(2.05rem, 4.3vw, 3.35rem); line-height: 1.05; }
+.dhero .dates { gap: clamp(8px, 2vw, 22px); }
+.dhero .dates .num { font-size: clamp(3.6rem, 8.2vw, 7rem); }
+.dhero .dates .mon { font-size: clamp(1rem, 2.4vw, 1.5rem); }
+.dhero .dates .dow { letter-spacing: 0.14em; }
+.dhero .dates .sep { display: none; }
+
+/* Tilted framed tub photo with the sunburst pinned to its corner */
+.hero-photo { position: relative; padding: 18px 10px 26px 18px; }
+.hero-photo .frame {
+  background: var(--aqua-light);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--aqua);
+  transform: rotate(1.6deg);
+  padding: clamp(18px, 3vw, 36px) clamp(14px, 2.4vw, 30px);
+}
+.hero-photo .frame img { width: 100%; height: auto; }
+.hero-photo .cap {
+  position: absolute; left: 22px; bottom: 6px; z-index: 2;
+  background: var(--sun); color: var(--ink); font-weight: 800; font-size: var(--t-xs);
+  letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px;
+  border: 2px solid var(--ink); border-radius: 999px; transform: rotate(-2deg); max-width: calc(100% - 28px);
+}
+.hero-photo .burst {
+  position: absolute; z-index: 3; top: -6px; right: auto; left: -8px;
+  margin: 0; grid-area: auto; width: clamp(128px, 15vw, 178px);
+}
+.hero-photo .burst .pre { font-size: clamp(0.66rem, 1.1vw, 0.85rem); }
+.hero-photo .burst .big { font-size: clamp(2.3rem, 4.4vw, 3.4rem); }
+.hero-photo .burst .post { font-size: clamp(1.1rem, 1.9vw, 1.5rem); }
+.hero-photo .burst.long .big { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+@media (max-width: 880px) {
+  .hero-photo { max-width: 460px; margin-inline: auto; width: 100%; }
+  .hero-photo .burst { width: 124px; left: -4px; }
+  .hero-photo .burst .pre { font-size: 0.66rem; }
+  .hero-photo .burst .big { font-size: 2.2rem; }
+  .hero-photo .burst .post { font-size: 1.1rem; }
+  .hero-photo .burst.long .big { font-size: 1.85rem; }
+}
+
+/* Booth numeral (during-the-show page) */
+.booth-big { display: flex; align-items: flex-end; gap: clamp(8px, 2vw, 22px); margin-top: 6px; }
+.booth-big .lbl {
+  font-family: var(--body); font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em;
+  font-size: clamp(1rem, 2.6vw, 1.6rem); color: var(--aqua-deep);
+  writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1; padding-bottom: 10px;
+}
+.booth-big .num {
+  font-family: var(--display); font-weight: 400; line-height: 0.9; color: var(--ink);
+  font-size: clamp(5.4rem, 24vw, 12.5rem); font-variant-numeric: tabular-nums; padding-right: 0.06em;
+}
+@media (min-width: 881px) { .booth-big .num { font-size: clamp(7rem, 12.5vw, 11rem); } }
+
+.hero-grid > .booth-big { grid-area: dates; }
+.benefits.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1040px) { .benefits.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .benefits.four { grid-template-columns: 1fr; } }
+.dhero .cta-note { margin-top: 0; }
+.dhero .trust { margin-top: 6px; }
+
+/* ---------- Strips ---------- */
+.count .timer[role="timer"] { min-height: 1.9rem; }
+.count .hrs { font-weight: 700; }
+.live .wrap { justify-content: flex-start; gap: 8px 28px; }
+.live .status { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; letter-spacing: 0.03em; flex: 1 1 18rem; }
+.live .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.live[data-state="open"] .dot { box-shadow: 0 0 0 0 rgba(22, 34, 44, 0.5); animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(22, 34, 44, 0.5); } 70% { box-shadow: 0 0 0 12px rgba(22, 34, 44, 0); } 100% { box-shadow: 0 0 0 0 rgba(22, 34, 44, 0); } }
+@media (prefers-reduced-motion: reduce) { .live[data-state="open"] .dot { animation: none; } .hero-photo .burst { animation: none; } }
+.live .booth { font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: 0; text-transform: none; line-height: 1; }
+.live a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Form band ---------- */
+.form-title { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.08; }
+.field select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%2316222c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+.field label .opt-tag { font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+.consent .err { display: none; color: #c8401f; font-weight: 700; margin-top: 4px; }
+.consent[data-bad] .err { display: block; }
+.consent[data-bad] input { outline: 2px solid var(--coral); outline-offset: 2px; }
+.consent a { display: inline-block; padding: 4px 0; }
+.form-error {
+  background: #fff1ec; border: 2px solid #c8401f; border-radius: var(--radius-sm);
+  padding: 14px 16px; color: #7a2410; font-weight: 600; font-size: var(--t-sm); line-height: 1.45;
+}
+.form-error a { color: #7a2410; }
+.form-error:focus { outline: 3px solid var(--aqua); outline-offset: 2px; }
+.preview-note { font-size: var(--t-xs); font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-bottom: -6px; }
+.form-note a { display: inline-block; padding: 4px 0; }
+
+/* ---------- The dealer offer ---------- */
+.offer-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); }
+@media (max-width: 760px) { .offer-cards { grid-template-columns: 1fr; } }
+.offer-card {
+  background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ink); overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0;
+}
+.offer-card .shot {
+  background: var(--aqua-light); border-bottom: 2px solid var(--ink);
+  display: flex; align-items: center; justify-content: center; gap: 4%;
+  aspect-ratio: 16 / 9; padding: 14px; overflow: hidden;
+}
+.offer-card .shot img { height: 100%; width: auto; max-width: 48%; object-fit: contain; }
+.offer-card .shot img.photo { border-radius: 10px; max-width: 60%; border: 2px solid var(--ink); }
+.offer-card .body { padding: 22px 24px 26px; display: grid; gap: 10px; align-content: start; }
+.offer-card .kicker { font-weight: 800; font-size: var(--t-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--aqua-deep); }
+.offer-card h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.02; }
+.offer-card h3 em { font-style: normal; background: var(--sun); padding: 0 0.2em; border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); border: 2px solid var(--ink); white-space: nowrap; }
+.offer-card p { color: var(--muted); }
+.offer-card p b { color: var(--ink); }
+.offer-foot { margin-top: 26px; font-weight: 600; max-width: 40rem; }
+
+/* ---------- Who we are ---------- */
+.person {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center;
+  background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius); padding: 16px 18px;
+  box-shadow: var(--shadow-hard);
+}
+.person img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--ink); }
+.person b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.1; }
+.person span { font-size: var(--t-sm); color: var(--muted); }
+.why-text { display: grid; gap: 22px; }
+
+/* ---------- The line ---------- */
+.lineup.lineup-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1040px) { .lineup.lineup-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .lineup.lineup-4 { grid-template-columns: 1fr; } }
+.lineup-4 .tub .shot { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lineup-4 .tub .shot img { width: auto; height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.lineup-4 .tub .spec b { color: var(--ink); }
+
+/* ---------- Who we are looking for ---------- */
+.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.check li {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: center;
+  background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius-sm);
+  padding: 14px 16px; font-weight: 800; font-size: 1.1rem; line-height: 1.25; box-shadow: 3px 3px 0 var(--ink);
+}
+.check li::before {
+  content: "\2713"; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink);
+  display: grid; place-items: center; font-weight: 800; font-size: 1rem; color: var(--ink);
+}
+.check-foot { margin-top: 22px; font-weight: 700; max-width: 34rem; }
+
+/* ---------- Show details ---------- */
+.sched .row.note { background: var(--aqua-light); }
+.sched .row.note span { font-weight: 600; color: var(--ink); font-size: var(--t-xs); }
+.addr .where { font-weight: 800; font-size: var(--t-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--aqua-deep); }
+.addr a { display: inline-flex; align-items: center; min-height: 44px; }
+.booth-card { text-align: left; }
+.booth-card .num { font-family: var(--display); font-size: clamp(3.4rem, 9vw, 5.2rem); line-height: 0.95; }
+
+/* ---------- Thank-you pages ---------- */
+.ty-hero .hero-copy { gap: 16px; }
+.ty-hero .h-display { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+.callcard {
+  background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--aqua);
+  padding: clamp(22px, 4vw, 34px); display: grid; gap: 10px; justify-items: start;
+}
+.callcard .big { font-family: var(--display); font-size: clamp(2rem, 6vw, 3rem); line-height: 1; color: var(--ink); text-decoration: none; }
+.callcard .big:hover { text-decoration: underline; text-decoration-color: var(--aqua); }
+.callcard p { color: var(--muted); }
+.ticket .f .v.sm b { font-weight: 800; }
+.ticket-wrap .ticket { transform: rotate(-1.2deg); }
+.ty-steps .step p { color: var(--muted); }
+
+/* ---------- QR scan page: one phone screen ---------- */
+.scan .topbar .wrap { min-height: 54px; }
+.scan .brand img { width: 34px; height: 34px; }
+.scan .brand .name { font-size: 1rem; }
+.scan-main { max-width: 460px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-left, 0px)) 28px; display: grid; gap: 12px; }
+.scan-main .eyebrow { font-size: 0.72rem; }
+.scan-main h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 9.4vw, 2.7rem); line-height: 1.02; }
+.scan-main .lede { font-size: 1.02rem; line-height: 1.4; }
+.scan-form { display: grid; gap: 10px; margin-top: 4px; }
+.scan-form .field { gap: 4px; }
+.scan-form .field label { font-size: 0.72rem; }
+.scan-form .field input { min-height: 48px; font-size: 1.05rem; }
+.scan-form .btn { min-height: 56px; margin-top: 4px; }
+.scan-form .err { font-size: 0.82rem; }
+.scan-note { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+.scan-note a { display: inline-block; padding: 4px 0; }
+.scan-foot { background: var(--black); color: var(--on-black); font-size: var(--t-xs); text-align: center; padding: 8px 16px 12px; }
+.scan-foot a { color: var(--sun); display: inline-block; padding: 12px 6px; }
+@media (min-width: 700px) {
+  .scan-main { padding-top: 40px; }
+  .scan-form { background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--aqua); padding: 24px; }
+}
+
+/* ---------- Booth sign (letter, portrait) ---------- */
+body.sign-page { background: #cfd6da; overflow-x: hidden; }
+.sheet-wrap { padding: 24px 0 40px; }
+.sheet {
+  container-type: inline-size;
+  width: min(100%, 8.5in); margin-inline: auto; aspect-ratio: 8.5 / 11;
+  background: var(--bg); position: relative; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto;
+  box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.5); color: var(--ink);
+}
+.sign-top { background: var(--black); color: var(--on-black); display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 2.4cqw 4.5cqw; }
+.sign-top .brand-s { display: flex; align-items: center; gap: 2.4cqw; }
+.sign-top img { width: 7.4cqw; height: 7.4cqw; border-radius: 50%; }
+.sign-top .nm { font-family: var(--display); font-size: 3.7cqw; line-height: 1; }
+.sign-top .nm small { display: block; font-family: var(--body); font-weight: 700; font-size: 1.55cqw; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sun); margin-top: 0.8cqw; }
+.sign-top .bth { font-family: var(--display); font-size: 3.7cqw; color: var(--sun); line-height: 1; text-align: right; }
+.sign-body { display: grid; align-content: center; justify-items: center; text-align: center; gap: 2cqw; padding: 2.5cqw 5cqw 2cqw; position: relative; }
+.sign-body h1 { font-family: var(--display); font-weight: 400; font-size: 9.2cqw; line-height: 1; text-wrap: balance; }
+.sign-body .sub { font-size: 3cqw; line-height: 1.3; font-weight: 600; max-width: 70cqw; text-wrap: balance; }
+.sign-qr { position: relative; margin-top: 0.6cqw; }
+.sign-qr .card { background: #fff; border: 0.5cqw solid var(--ink); border-radius: 2cqw; box-shadow: 1.4cqw 1.4cqw 0 var(--aqua); padding: 0.8cqw; width: 55cqw; }
+.sign-qr svg { display: block; width: 100%; height: auto; }
+.sign-qr .point {
+  position: absolute; left: -17cqw; top: 2cqw; width: 14cqw; transform: rotate(-9deg);
+  background: var(--sun); border: 0.45cqw solid var(--ink); border-radius: 1.6cqw; padding: 1.1cqw 1.2cqw;
+  font-weight: 800; font-size: 2.1cqw; line-height: 1.12; text-transform: uppercase; letter-spacing: 0.06em; box-shadow: 0.7cqw 0.7cqw 0 var(--ink);
+}
+.sign-addr { display: grid; gap: 0.4cqw; }
+.sign-addr .l { font-weight: 800; font-size: 1.9cqw; letter-spacing: 0.16em; text-transform: uppercase; color: var(--aqua-deep); }
+.sign-addr .u { font-family: var(--display); font-size: 3.5cqw; line-height: 1.05; white-space: nowrap; }
+.sign-foot { background: var(--sun); border-top: 0.5cqw solid var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 3cqw; padding: 2.1cqw 4.5cqw; font-weight: 800; font-size: 2.3cqw; letter-spacing: 0.04em; }
+.sign-foot b { font-family: var(--display); font-weight: 400; font-size: 3.1cqw; letter-spacing: 0; }
+.sign-tools { max-width: 8.5in; margin: 0 auto 16px; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: var(--t-sm); }
+@page { size: 8.5in 11in; margin: 0; }
+@media print {
+  html, body { width: 8.5in; height: 11in; margin: 0; padding: 0; background: #fff !important; overflow: hidden; }
+  .sheet-wrap { padding: 0; }
+  .sheet { width: 8.5in; height: 11in; box-shadow: none; break-after: avoid; break-inside: avoid; }
+  .sign-tools { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (max-width: 880px) { .dhero .dates .num { font-size: clamp(3rem, calc((100vw - 84px) / 4.7), 7rem); } }
+
+.topbar .phone b { margin-left: 0.35em; }
+
+/* Contrast and tap-size fixes on top of the sale-page tokens */
+.benefit .k, .step .n.done { background: var(--aqua-deep); }
+.ticket .stamp { color: #c8401f; border-color: #c8401f; }
+.brand { min-height: 44px; }
+.callcard .big { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Review round: water hero, offer chip spacing, nowrap, FAQ width */
+.nw { white-space: nowrap; }
+.offer-card h3 { line-height: 1.2; }
+.offer-card h3 em { margin: 8px 0 6px; padding: 0.04em 0.24em 0.1em; }
+.offer-card .body { gap: 14px; }
+.form-title { margin-top: 12px; }
+.faq { max-width: none; }
+.faq .a { max-width: 64rem; }
+@media (min-width: 881px) { .faq { grid-template-columns: 1fr 1fr; align-items: start; } }
+.offer-card h3 em { margin: 10px 0 8px; }
+@media (max-width: 880px) {
+  /* phone: the water sits behind the framed tub at the bottom of the hero and fades up into the warm white */
+  .dhero .hero-bg { opacity: 1; inset: auto 0 0 0; height: 430px; background-position: center bottom; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 55%); mask-image: linear-gradient(180deg, transparent 0, #000 55%); }
+  .dhero .hero-bg::after { background: none; }
+}

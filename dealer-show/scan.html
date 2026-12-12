@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Booth busy? Skip the line. | Generation Hot Tubs</title>
+<meta name="description" content="Leave your number and a team member from Generation Hot Tubs will call you after the show.">
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="img/Generation-Hot-Tub-Logo-Circle.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="dealer.css">
+</head>
+<body class="scan">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="scan.html" aria-label="Generation Hot Tubs">
+      <img src="img/Generation-Hot-Tub-Logo-Circle.png" alt="" width="34" height="34">
+      <span class="name">Generation Hot Tubs</span>
+    </a>
+    <div class="actions">
+      <a class="phone" data-ght-href="phoneHref" href="tel:+19314142908">Call <b data-ght="phone">931-414-2908</b></a>
+    </div>
+  </div>
+</header>
+
+<main class="scan-main">
+  <p class="eyebrow">Booth 4109 &middot; Dealer program</p>
+  <h1>Booth busy? Skip the line.</h1>
+  <p class="lede">Leave your number and a team member will call you after the show.</p>
+
+  <form class="form scan-form" id="talk-form" data-dealer-form="scan" data-next="scan-thank-you.html" novalidate>
+    <div class="field" data-req>
+      <label for="s-name">Your name</label>
+      <input id="s-name" name="name" type="text" autocomplete="name" required>
+      <span class="err">Please add your name.</span>
+    </div>
+    <div class="field" data-req>
+      <label for="s-biz">Business name</label>
+      <input id="s-biz" name="business_name" type="text" autocomplete="organization" required>
+      <span class="err">Please add your business name.</span>
+    </div>
+    <div class="field" data-req>
+      <label for="s-phone">Phone number</label>
+      <input id="s-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123" required>
+      <span class="err">Please enter a 10-digit phone number.</span>
+    </div>
+    <div class="field" data-req>
+      <label for="s-email">Email</label>
+      <input id="s-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+      <span class="err">Please enter a valid email.</span>
+    </div>
+    <p class="form-error" data-form-error role="alert" tabindex="-1" hidden></p>
+    <button class="btn btn-gold btn-block" type="submit">Have someone call me</button>
+    <p class="scan-note">By tapping the button you agree that Generation Hot Tubs may call or email you about the dealer program. <a data-ght-href="privacyUrl" href="https://generationhottubs.com/privacy-notice/" target="_blank" rel="noopener">Privacy notice</a>.</p>
+  </form>
+</main>
+
+<script src="config.js"></script>
+<script src="dealer.js"></script>
+</body>
+</html>
