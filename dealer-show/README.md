@@ -60,7 +60,8 @@ The QR page has one "Your name" box; the first word becomes `first_name` and the
 
 - Show dates, floor hours, booth number, address, phone: `config.js`. The hours table, countdown, live status and calendar file all read from it.
 - Wording: edit the HTML directly.
-- Dealer testimonials: none exist, so none are shown. An HTML comment in `index.html` and `after-the-show.html` marks where they go. Never invent one.
+- Dealer testimonials: two real quotes (Tony Williams, Outside In Leisure Products; Stephanie Thompson, Ohio Hot Tub Warehouse) are in the `#dealers` section of `index.html`, `at-the-show.html` and `after-the-show.html`. Keep them word for word and change all three together. Never invent one.
+- The free tub offer (buy 11 get the 12th, buy 16 get the 17th) ends when the show closes, so `after-the-show.html` does not mention it.
 - Testing the live-status strip: while `preview` is true, add `?now=2027-01-27T11:00:00-05:00` to `at-the-show.html` to pretend it is that moment.
 
 ## Review link

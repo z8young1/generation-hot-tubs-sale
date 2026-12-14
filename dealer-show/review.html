@@ -847,6 +847,11 @@ body.sign-page { background: #cfd6da; overflow-x: hidden; }
   .dhero .hero-bg::after { background: none; }
 }
 
+/* Dealer testimonials: two quotes side by side, stacked on phones */
+.quotes.quotes-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quotes-2 .quote:nth-child(2) { transform: rotate(1deg); }
+@media (max-width: 760px) { .quotes.quotes-2 { grid-template-columns: 1fr; } .quotes-2 .quote { transform: none; } }
+
 /* Review bar */
 .rv-bar { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 2px solid var(--ink); display: flex; align-items: center; gap: 10px; padding: 6px var(--gutter-r) 6px var(--gutter-l); }
 .rv-bar b { flex: none; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
@@ -896,19 +901,19 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
       </div>
 
       <div class="hero-copy">
-        <h1 class="h-display">We have room for 10 more dealers. Come meet us at <span class="nw">booth 4109.</span></h1>
-        <p class="lede">Generation Hot Tubs is family owned, built in Tennessee, and close to full. We are adding 10 dealers and then we stop. Find us at The Pool &amp; Spa Show, January 26 to 28 in Atlantic City.</p>
+        <h1 class="h-display">A free hot tub worth up to $9,000. Order before the show ends at <span class="nw">booth 4109.</span></h1>
+        <p class="lede">Place your first truckload order with us before The Pool &amp; Spa Show closes on Thursday, January 28, and one tub on that truck is free. Sell it at full retail and the whole sale is yours. If you have not heard of us yet, here is the short version: Generation Hot Tubs is a family-owned manufacturer that builds every tub in McMinnville, Tennessee, and we are adding just 10 new dealers.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="#before--talk">Talk before the show <span class="arrow">&rarr;</span></a>
           <a class="btn btn-ghost" href="#before--why">Why Generation</a>
         </div>
         <p class="cta-note">Show days get busy. Leave your details and we will call you before you travel.</p>
-        <div class="trust"><span>Family owned and operated</span><span>Built in McMinnville, Tennessee</span><span>10-year shell warranty</span><span>Adding 10 dealers, then we stop</span></div>
+        <div class="trust"><span>Made in the USA</span><span>Built in McMinnville, Tennessee</span><span>Family owned and operated</span><span>10-year shell warranty</span><span>Adding 10 dealers, then we stop</span></div>
       </div>
 
       <div class="hero-photo">
         <div class="frame"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="IMG_3738.webp" alt="A Generation hot tub with a dark cabinet, seen from a three-quarter angle" width="1000" height="715" fetchpriority="high"></div>
-        <p class="burst"><span class="pre">Only</span> <span class="big">10</span> <span class="post">spots</span></p>
+        <p class="burst long"><span class="pre">Up to</span> <span class="big">$9K</span> <span class="post">tub free</span></p>
         <span class="cap">Built in McMinnville, Tennessee</span>
       </div>
     </div>
@@ -1012,19 +1017,37 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
       <div class="why-text">
         <div class="sec-head" style="margin-bottom:0">
           <p class="eyebrow">Why Generation</p>
-          <h2 class="h-section">A family, not an account number.</h2>
-          <p class="measure muted">Generation Hot Tubs is family owned and operated. Kevin and Dawn Sparks founded the company in 2023. Kevin is well known in the pool and hot tub industry for integrity, commitment to dealers and doing the right thing. Our dealers are treated as family, not as a number at a big corporation.</p>
+          <h2 class="h-section">New to you? Here is who we are.</h2>
+          <p class="measure muted">We have never advertised, so many dealers are meeting us for the first time. Generation Hot Tubs is family owned and operated, and we build every tub ourselves in our own factory in McMinnville, Tennessee. Kevin and Dawn Sparks founded the company in 2023. Kevin is well known in the pool and hot tub industry for integrity, commitment to dealers and doing the right thing. Our dealers are treated as family, not as a number at a big corporation.</p>
         </div>
         <div class="person">
           <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="Generation-Hot-Tub-Logo-Circle.png" alt="" width="64" height="64" loading="lazy">
           <div><b>Kevin and Dawn Sparks</b><span>Owners and founders, Generation Hot Tubs</span></div>
         </div>
         <ul class="points">
-          <li><span class="mark">1</span><div><b>Built by us, in Tennessee.</b><p class="muted">We make every tub in McMinnville, outside Nashville. Made in the USA, by a family you can call.</p></div></li>
-          <li><span class="mark">2</span><div><b>Your 12th tub is free.</b><p class="muted">Buy 11 spas and the 12th is free. Buy 15 and the 16th is free.</p></div></li>
+          <li><span class="mark">1</span><div><b>Made in the USA, in Tennessee.</b><p class="muted">We make every tub in McMinnville, outside Nashville. Not imported, not rebadged: built by a family you can call.</p></div></li>
+          <li><span class="mark">2</span><div><b>A free tub on your first truck.</b><p class="muted">Buy 11 and the 12th is free (about $7,000 retail). Buy 16 and the 17th is free (about $9,000 retail). First truckload order only, placed before the show ends.</p></div></li>
           <li><span class="mark">3</span><div><b>10 dealers, then we stop.</b><p class="muted">We are nearing production capacity, so we are adding just 10 more dealers and keeping the network small enough to serve well.</p></div></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+
+  <!-- MADE IN THE USA -->
+  <section class="band band-aqua" id="usa">
+    <div class="wrap split">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Made in the USA</p>
+        <h2 class="h-section">Built in Tennessee, not shipped across an ocean.</h2>
+        <p class="measure muted">Much of the hot tub market now arrives in shipping containers from overseas. Every Generation tub is built in our own factory at 300 Garfield Street in McMinnville, Tennessee, by people who live down the road. Your customers can buy American, and you can reach the people who built the tub with one phone call.</p>
+      </div>
+      <ul class="check">
+        <li>Built start to finish in McMinnville, Tennessee</li>
+        <li>Family owned, not a foreign brand with a US label</li>
+        <li>Parts and answers from the factory, in your time zone</li>
+        <li>A "Made in the USA" story your sales floor can tell</li>
+      </ul>
     </div>
   </section>
 
@@ -1032,8 +1055,8 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">The new dealer offer</p>
-        <h2 class="h-section">Two ways to get a free tub.</h2>
-        <p class="lede muted">For new dealers. We go through how it works when we talk.</p>
+        <h2 class="h-section">A free hot tub on your first truck.</h2>
+        <p class="lede muted">Two ways to earn it, for new dealers. Sell the free tub at full retail and the whole sale is yours. Your first truckload order must be placed before the show closes on Thursday, January 28.</p>
       </div>
       <div class="offer-cards">
         <article class="offer-card">
@@ -1041,7 +1064,7 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
           <div class="body">
             <span class="kicker">Offer one</span>
             <h3>Buy 11.<br>The <em>12th</em> is free.</h3>
-            <p>Your free 12th spa is a <b>GH500 or GH550</b>, from our Classic Series.</p>
+            <p>A 12-tub Hot Shot load. Your free 12th spa is a <b>GH500 or GH550</b> from our Classic Series, worth about <b>$7,000 retail</b>.</p>
           </div>
         </article>
         <article class="offer-card">
@@ -1051,11 +1074,12 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
           </div>
           <div class="body">
             <span class="kicker">Offer two</span>
-            <h3>Buy 15.<br>The <em>16th</em> is free.</h3>
-            <p>Your free 16th spa is a <b>Silent or a Boomer</b>, from our Signature Series.</p>
+            <h3>Buy 16.<br>The <em>17th</em> is free.</h3>
+            <p>A full truckload. Your free 17th spa is a <b>Silent or a Boomer</b> from our Signature Series, worth about <b>$9,000 retail</b>.</p>
           </div>
         </article>
       </div>
+      <p class="muted" style="margin-top:18px;font-size:var(--t-sm)">New dealers only. First truckload order only, placed before The Pool &amp; Spa Show closes on Thursday, January 28, 2027. Options added to the free tub are invoiced at dealer cost. Retail values are approximate.</p>
     </div>
   </section>
 
@@ -1111,7 +1135,7 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
   </section>
 
   <!-- WHO WE ARE LOOKING FOR -->
-  <section class="band band-aqua" id="before--fit">
+  <section class="band" id="before--fit">
     <div class="wrap split">
       <div class="sec-head" style="margin-bottom:0">
         <p class="eyebrow">Who we are looking for</p>
@@ -1126,9 +1150,25 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
       </ul>
     </div>
   </section>
-  <!-- DEALER TESTIMONIALS GO HERE.
-       None exist yet. Never invent one. When Kevin supplies real dealer quotes (with the dealer's name and store),
-       add a band-aqua section here using the .quotes / .quote markup from the Factory Sale index.html (#owners). -->
+  <!-- DEALER TESTIMONIALS (real quotes supplied by the client, 2026-12-14; keep them word for word) -->
+  <section class="band band-aqua" id="dealers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">From Generation dealers</p>
+        <h2 class="h-section">Do not take our word for it.</h2>
+      </div>
+      <div class="quotes quotes-2">
+        <figure class="quote">
+          <p>&ldquo;We have been carrying Generation Hot Tubs for the last several years and have been beyond pleased with the product, service, and overall quality of their tubs. Kevin, Daniel, and their team provide excellent customer service that backs up their spas. With an amazing warranty, and price point, we hope to continue our relationship with Generation Hot Tubs for many years to come.&rdquo;</p>
+          <cite>Tony Williams &middot; Outside In Leisure Products, Greenville, SC</cite>
+        </figure>
+        <figure class="quote">
+          <p>&ldquo;Ohio Hot Tub Warehouse chooses to exclusively represent Generation Hot Tubs because their values align with our own. Their commitment to American craftsmanship, quality, affordability, and customer satisfaction gives us the confidence to stand behind every hot tub we sell. We believe our customers deserve exceptional quality without the premium price tag, and Generation Hot Tubs delivers just that.&rdquo;</p>
+          <cite>Stephanie Thompson &middot; Ohio Hot Tub Warehouse</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section class="band" id="before--details">
     <div class="wrap">
@@ -1180,15 +1220,15 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
         </details>
         <details>
           <summary>What is the new dealer offer?</summary>
-          <div class="a">Buy 11 spas and the 12th, a GH500 or GH550, is free. Or buy 15 and the 16th, a Silent or a Boomer, is free. We go through how it works when we talk.</div>
+          <div class="a">Buy 11 spas and the 12th, a GH500 or GH550 worth about $7,000 retail, is free. Or buy 16 and the 17th, a Silent or a Boomer worth about $9,000 retail, is free. It applies to your first truckload order only, and the order must be placed before the show closes on Thursday, January 28, 2027. Options added to the free tub are invoiced at dealer cost.</div>
         </details>
         <details>
           <summary>What kind of dealer are you looking for?</summary>
           <div class="a">A store that can sell 25 to 50 tubs a year, cares about service after the sale, and wants a factory that answers the phone.</div>
         </details>
         <details>
-          <summary>Who builds the tubs, and where?</summary>
-          <div class="a">We do. Generation Hot Tubs is a family-owned and operated regional manufacturer. Every tub is made in the USA at 300 Garfield Street in McMinnville, Tennessee, outside Nashville. Kevin and Dawn Sparks founded the company in 2023.</div>
+          <summary>Are your tubs really made in the USA?</summary>
+          <div class="a">Yes. We build them ourselves; nothing is imported and relabeled. Generation Hot Tubs is a family-owned and operated regional manufacturer. Every tub is made in the USA at 300 Garfield Street in McMinnville, Tennessee, outside Nashville. Kevin and Dawn Sparks founded the company in 2023.</div>
         </details>
         <details>
           <summary>What does the warranty cover?</summary>
@@ -1206,9 +1246,9 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
   <section class="band band-sun" id="before--save-my-spot">
     <div class="wrap split">
       <div class="sec-head" style="margin-bottom:0">
-        <p class="eyebrow">10 dealers, then we stop</p>
+        <p class="eyebrow">Free tub offer ends when the show closes</p>
         <h2 class="h-section">Come see us, or let us call you.</h2>
-        <p class="measure muted">Find us at booth 4109, January 26 to 28 in Atlantic City. Or leave your details and a team member will call you before you travel.</p>
+        <p class="measure muted">The free tub applies only to first truckload orders placed before the show closes on Thursday, January 28. Find us at booth 4109 in Atlantic City, or leave your details and a team member will call you before you travel.</p>
         <div class="cta-row" style="margin-top:10px">
           <a class="btn btn-gold" href="#before--talk">Talk before the show <span class="arrow">&rarr;</span></a>
           <a class="btn btn-ghost" data-ght-href="phoneHref" href="tel:+19314142908">Call <span data-ght="phone">931-414-2908</span></a>
@@ -1350,7 +1390,7 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
 
       <div class="hero-copy">
         <h1 class="h-display">You're in<br>Atlantic City.<br>So are we.</h1>
-        <p class="lede">Family owned, built in Tennessee, and adding just 10 more dealers. Stop by and ask us anything.</p>
+        <p class="lede">Generation Hot Tubs is a family-owned manufacturer, made in the USA in McMinnville, Tennessee, and adding just 10 more dealers. Stop by and ask us anything.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="#during--find">Find booth 4109 <span class="arrow">&rarr;</span></a>
           <a class="btn btn-ghost" href="#during--talk">Can't make it over?</a>
@@ -1360,7 +1400,7 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
 
       <div class="hero-photo">
         <div class="frame"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="IMG_3738.webp" alt="A Generation hot tub with a dark cabinet, seen from a three-quarter angle" width="1000" height="715" fetchpriority="high"></div>
-        <p class="burst long"><span class="pre">Buy 11</span> <span class="big">12th</span> <span class="post">free</span></p>
+        <p class="burst long"><span class="pre">Up to</span> <span class="big">$9K</span> <span class="post">tub free</span></p>
         <span class="cap">Built in McMinnville, Tennessee</span>
       </div>
     </div>
@@ -1385,8 +1425,8 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
         <p class="lede muted">Four good questions to start with. The team has straight answers.</p>
       </div>
       <div class="benefits four">
-        <div class="benefit"><span class="k">1</span><h3>How does the 12th tub work?</h3><p class="muted">Buy 11 spas and the 12th is free. Buy 15 and the 16th is free.</p></div>
-        <div class="benefit"><span class="k">2</span><h3>Who builds it?</h3><p class="muted">We do, in McMinnville, Tennessee. Ask about the shell, the plumbing and the pumps.</p></div>
+        <div class="benefit"><span class="k">1</span><h3>How does the free tub work?</h3><p class="muted">Buy 11 and the 12th is free, about $7,000 retail. Buy 16 and the 17th is free, about $9,000 retail. First truckload order, placed before the show closes Thursday, January 28.</p></div>
+        <div class="benefit"><span class="k">2</span><h3>Who builds it?</h3><p class="muted">We do. Every tub is made in the USA, in McMinnville, Tennessee, not imported. Ask about the shell, the plumbing and the pumps.</p></div>
         <div class="benefit"><span class="k">3</span><h3>What are you looking for?</h3><p class="muted">A store that can sell 25 to 50 tubs a year and stands behind its service.</p></div>
         <div class="benefit"><span class="k">4</span><h3>What does the warranty cover?</h3><p class="muted">10 years on the shell. 3 years on the acrylic, plumbing and electrical. 1 year on the cabinet.</p></div>
       </div>
@@ -1397,8 +1437,8 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">The new dealer offer</p>
-        <h2 class="h-section">Buy 11. The 12th is free.</h2>
-        <p class="lede muted">Or buy 15 and the 16th is free. For new dealers. Ask us at the booth how it works.</p>
+        <h2 class="h-section">A free hot tub on your first truck.</h2>
+        <p class="lede muted">Two ways to earn it, for new dealers. Orders placed before the show closes Thursday, January 28. Ask us at the booth how it works.</p>
       </div>
       <div class="offer-cards">
         <article class="offer-card">
@@ -1406,7 +1446,7 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
           <div class="body">
             <span class="kicker">Offer one</span>
             <h3>Buy 11.<br>The <em>12th</em> is free.</h3>
-            <p>Your free 12th spa is a <b>GH500 or GH550</b>, from our Classic Series.</p>
+            <p>A 12-tub Hot Shot load. Your free 12th spa is a <b>GH500 or GH550</b> from our Classic Series, worth about <b>$7,000 retail</b>.</p>
           </div>
         </article>
         <article class="offer-card">
@@ -1416,11 +1456,12 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
           </div>
           <div class="body">
             <span class="kicker">Offer two</span>
-            <h3>Buy 15.<br>The <em>16th</em> is free.</h3>
-            <p>Your free 16th spa is a <b>Silent or a Boomer</b>, from our Signature Series.</p>
+            <h3>Buy 16.<br>The <em>17th</em> is free.</h3>
+            <p>A full truckload. Your free 17th spa is a <b>Silent or a Boomer</b> from our Signature Series, worth about <b>$9,000 retail</b>.</p>
           </div>
         </article>
       </div>
+      <p class="muted" style="margin-top:18px;font-size:var(--t-sm)">New dealers only. First truckload order only, placed before The Pool &amp; Spa Show closes on Thursday, January 28, 2027. Options added to the free tub are invoiced at dealer cost. Retail values are approximate.</p>
     </div>
   </section>
 
@@ -1505,6 +1546,26 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
   </section>
 
   <!-- FIND US -->
+  <!-- DEALER TESTIMONIALS (real quotes supplied by the client, 2026-12-14; keep them word for word) -->
+  <section class="band" id="dealers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">From Generation dealers</p>
+        <h2 class="h-section">Do not take our word for it.</h2>
+      </div>
+      <div class="quotes quotes-2">
+        <figure class="quote">
+          <p>&ldquo;We have been carrying Generation Hot Tubs for the last several years and have been beyond pleased with the product, service, and overall quality of their tubs. Kevin, Daniel, and their team provide excellent customer service that backs up their spas. With an amazing warranty, and price point, we hope to continue our relationship with Generation Hot Tubs for many years to come.&rdquo;</p>
+          <cite>Tony Williams &middot; Outside In Leisure Products, Greenville, SC</cite>
+        </figure>
+        <figure class="quote">
+          <p>&ldquo;Ohio Hot Tub Warehouse chooses to exclusively represent Generation Hot Tubs because their values align with our own. Their commitment to American craftsmanship, quality, affordability, and customer satisfaction gives us the confidence to stand behind every hot tub we sell. We believe our customers deserve exceptional quality without the premium price tag, and Generation Hot Tubs delivers just that.&rdquo;</p>
+          <cite>Stephanie Thompson &middot; Ohio Hot Tub Warehouse</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="during--find">
     <div class="wrap">
       <div class="sec-head">
@@ -1659,44 +1720,13 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
           <a class="btn btn-ghost" href="#after--why">Why Generation</a>
         </div>
         <p class="cta-note">A team member calls to walk you through the dealer program and pricing.</p>
-        <div class="trust"><span>Family owned and operated</span><span>Built in McMinnville, Tennessee</span><span>10-year shell warranty</span><span>Adding 10 dealers, then we stop</span></div>
+        <div class="trust"><span>Made in the USA</span><span>Family owned and operated</span><span>Built in McMinnville, Tennessee</span><span>10-year shell warranty</span><span>Adding 10 dealers, then we stop</span></div>
       </div>
 
       <div class="hero-photo">
         <div class="frame"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="IMG_3738.webp" alt="A Generation hot tub with a dark cabinet, seen from a three-quarter angle" width="1000" height="715" fetchpriority="high"></div>
-        <p class="burst long"><span class="pre">Buy 11</span> <span class="big">12th</span> <span class="post">free</span></p>
+        <p class="burst long"><span class="pre">Made in</span> <span class="big">USA</span> <span class="post">Tennessee</span></p>
         <span class="cap">Built in McMinnville, Tennessee</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-aqua" id="after--offer">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">The new dealer offer</p>
-        <h2 class="h-section">Buy 11. The 12th is free.</h2>
-        <p class="lede muted">Or buy 15 and the 16th is free. For new dealers. We go through how it works when we talk.</p>
-      </div>
-      <div class="offer-cards">
-        <article class="offer-card">
-          <div class="shot"><img class="photo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="GH550-Img.webp" alt="Top view of a Generation GH550 hot tub" width="1184" height="1200" loading="lazy"></div>
-          <div class="body">
-            <span class="kicker">Offer one</span>
-            <h3>Buy 11.<br>The <em>12th</em> is free.</h3>
-            <p>Your free 12th spa is a <b>GH500 or GH550</b>, from our Classic Series.</p>
-          </div>
-        </article>
-        <article class="offer-card">
-          <div class="shot">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="Silent.webp" alt="Top view of the Generation Silent hot tub" width="1000" height="1000" loading="lazy">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="Boomer.webp" alt="Top view of the Generation Boomer hot tub" width="1000" height="1000" loading="lazy">
-          </div>
-          <div class="body">
-            <span class="kicker">Offer two</span>
-            <h3>Buy 15.<br>The <em>16th</em> is free.</h3>
-            <p>Your free 16th spa is a <b>Silent or a Boomer</b>, from our Signature Series.</p>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -1719,7 +1749,7 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
         </div>
         <ul class="points">
           <li><span class="mark">1</span><div><b>Built by us, in Tennessee.</b><p class="muted">We make every tub in McMinnville, outside Nashville. Made in the USA, by a family you can call.</p></div></li>
-          <li><span class="mark">2</span><div><b>Your 12th tub is free.</b><p class="muted">Buy 11 spas and the 12th is free. Buy 15 and the 16th is free.</p></div></li>
+          <li><span class="mark">2</span><div><b>Not imported, not rebadged.</b><p class="muted">Every tub is built in our own factory in McMinnville, Tennessee, by a family you can call.</p></div></li>
           <li><span class="mark">3</span><div><b>10 dealers, then we stop.</b><p class="muted">We are nearing production capacity, so we are adding just 10 more dealers and keeping the network small enough to serve well.</p></div></li>
         </ul>
       </div>
@@ -1867,9 +1897,25 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
       </div>
     </div>
   </section>
-  <!-- DEALER TESTIMONIALS GO HERE.
-       None exist yet. Never invent one. When Kevin supplies real dealer quotes (with the dealer's name and store),
-       add a band-aqua section here using the .quotes / .quote markup from the Factory Sale index.html (#owners). -->
+  <!-- DEALER TESTIMONIALS (real quotes supplied by the client, 2026-12-14; keep them word for word) -->
+  <section class="band" id="dealers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">From Generation dealers</p>
+        <h2 class="h-section">Do not take our word for it.</h2>
+      </div>
+      <div class="quotes quotes-2">
+        <figure class="quote">
+          <p>&ldquo;We have been carrying Generation Hot Tubs for the last several years and have been beyond pleased with the product, service, and overall quality of their tubs. Kevin, Daniel, and their team provide excellent customer service that backs up their spas. With an amazing warranty, and price point, we hope to continue our relationship with Generation Hot Tubs for many years to come.&rdquo;</p>
+          <cite>Tony Williams &middot; Outside In Leisure Products, Greenville, SC</cite>
+        </figure>
+        <figure class="quote">
+          <p>&ldquo;Ohio Hot Tub Warehouse chooses to exclusively represent Generation Hot Tubs because their values align with our own. Their commitment to American craftsmanship, quality, affordability, and customer satisfaction gives us the confidence to stand behind every hot tub we sell. We believe our customers deserve exceptional quality without the premium price tag, and Generation Hot Tubs delivers just that.&rdquo;</p>
+          <cite>Stephanie Thompson &middot; Ohio Hot Tub Warehouse</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section class="band" id="after--faq">
     <div class="wrap">
@@ -1881,10 +1927,6 @@ main [id], .rv-view [id] { scroll-margin-top: 140px; }
         <details>
           <summary>Are there still dealer spots?</summary>
           <div class="a">Yes. We are adding just 10 more dealers, and we are nearing production capacity, so we are selective. If it looks like a fit, talk to us soon.</div>
-        </details>
-        <details>
-          <summary>What is the new dealer offer?</summary>
-          <div class="a">Buy 11 spas and the 12th, a GH500 or GH550, is free. Or buy 15 and the 16th, a Silent or a Boomer, is free. We go through how it works when we talk.</div>
         </details>
         <details>
           <summary>What kind of dealer are you looking for?</summary>

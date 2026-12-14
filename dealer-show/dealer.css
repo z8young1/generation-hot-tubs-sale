@@ -279,3 +279,8 @@ body.sign-page { background: #cfd6da; overflow-x: hidden; }
   .dhero .hero-bg { opacity: 1; inset: auto 0 0 0; height: 430px; background-position: center bottom; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 55%); mask-image: linear-gradient(180deg, transparent 0, #000 55%); }
   .dhero .hero-bg::after { background: none; }
 }
+
+/* Dealer testimonials: two quotes side by side, stacked on phones */
+.quotes.quotes-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quotes-2 .quote:nth-child(2) { transform: rotate(1deg); }
+@media (max-width: 760px) { .quotes.quotes-2 { grid-template-columns: 1fr; } .quotes-2 .quote { transform: none; } }

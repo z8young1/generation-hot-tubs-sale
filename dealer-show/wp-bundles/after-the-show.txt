@@ -792,44 +792,13 @@ html { scroll-behavior: auto; }
           <a class="btn btn-ghost" href="#why">Why Generation</a>
         </div>
         <p class="cta-note">A team member calls to walk you through the dealer program and pricing.</p>
-        <div class="trust"><span>Family owned and operated</span><span>Built in McMinnville, Tennessee</span><span>10-year shell warranty</span><span>Adding 10 dealers, then we stop</span></div>
+        <div class="trust"><span>Made in the USA</span><span>Family owned and operated</span><span>Built in McMinnville, Tennessee</span><span>10-year shell warranty</span><span>Adding 10 dealers, then we stop</span></div>
       </div>
 
       <div class="hero-photo">
         <div class="frame"><img src="https://generationhottubs.com/wp-content/uploads/2024/02/IMG_3738.png" alt="A Generation hot tub with a dark cabinet, seen from a three-quarter angle" width="1000" height="715" fetchpriority="high"></div>
-        <p class="burst long"><span class="pre">Buy 11</span> <span class="big">12th</span> <span class="post">free</span></p>
+        <p class="burst long"><span class="pre">Made in</span> <span class="big">USA</span> <span class="post">Tennessee</span></p>
         <span class="cap">Built in McMinnville, Tennessee</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-aqua" id="offer">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">The new dealer offer</p>
-        <h2 class="h-section">Buy 11. The 12th is free.</h2>
-        <p class="lede muted">Or buy 15 and the 16th is free. For new dealers. We go through how it works when we talk.</p>
-      </div>
-      <div class="offer-cards">
-        <article class="offer-card">
-          <div class="shot"><img class="photo" src="https://generationhottubs.com/wp-content/uploads/2024/12/GH550-Img.webp" alt="Top view of a Generation GH550 hot tub" width="1184" height="1200" loading="lazy"></div>
-          <div class="body">
-            <span class="kicker">Offer one</span>
-            <h3>Buy 11.<br>The <em>12th</em> is free.</h3>
-            <p>Your free 12th spa is a <b>GH500 or GH550</b>, from our Classic Series.</p>
-          </div>
-        </article>
-        <article class="offer-card">
-          <div class="shot">
-            <img src="https://generationhottubs.com/wp-content/uploads/2024/02/Silent.png" alt="Top view of the Generation Silent hot tub" width="1000" height="1000" loading="lazy">
-            <img src="https://generationhottubs.com/wp-content/uploads/2024/02/Boomer.png" alt="Top view of the Generation Boomer hot tub" width="1000" height="1000" loading="lazy">
-          </div>
-          <div class="body">
-            <span class="kicker">Offer two</span>
-            <h3>Buy 15.<br>The <em>16th</em> is free.</h3>
-            <p>Your free 16th spa is a <b>Silent or a Boomer</b>, from our Signature Series.</p>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -852,7 +821,7 @@ html { scroll-behavior: auto; }
         </div>
         <ul class="points">
           <li><span class="mark">1</span><div><b>Built by us, in Tennessee.</b><p class="muted">We make every tub in McMinnville, outside Nashville. Made in the USA, by a family you can call.</p></div></li>
-          <li><span class="mark">2</span><div><b>Your 12th tub is free.</b><p class="muted">Buy 11 spas and the 12th is free. Buy 15 and the 16th is free.</p></div></li>
+          <li><span class="mark">2</span><div><b>Not imported, not rebadged.</b><p class="muted">Every tub is built in our own factory in McMinnville, Tennessee, by a family you can call.</p></div></li>
           <li><span class="mark">3</span><div><b>10 dealers, then we stop.</b><p class="muted">We are nearing production capacity, so we are adding just 10 more dealers and keeping the network small enough to serve well.</p></div></li>
         </ul>
       </div>
@@ -1000,9 +969,25 @@ html { scroll-behavior: auto; }
       </div>
     </div>
   </section>
-  <!-- DEALER TESTIMONIALS GO HERE.
-       None exist yet. Never invent one. When Kevin supplies real dealer quotes (with the dealer's name and store),
-       add a band-aqua section here using the .quotes / .quote markup from the Factory Sale index.html (#owners). -->
+  <!-- DEALER TESTIMONIALS (real quotes supplied by the client, 2026-12-14; keep them word for word) -->
+  <section class="band" id="dealers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">From Generation dealers</p>
+        <h2 class="h-section">Do not take our word for it.</h2>
+      </div>
+      <div class="quotes quotes-2">
+        <figure class="quote">
+          <p>&ldquo;We have been carrying Generation Hot Tubs for the last several years and have been beyond pleased with the product, service, and overall quality of their tubs. Kevin, Daniel, and their team provide excellent customer service that backs up their spas. With an amazing warranty, and price point, we hope to continue our relationship with Generation Hot Tubs for many years to come.&rdquo;</p>
+          <cite>Tony Williams &middot; Outside In Leisure Products, Greenville, SC</cite>
+        </figure>
+        <figure class="quote">
+          <p>&ldquo;Ohio Hot Tub Warehouse chooses to exclusively represent Generation Hot Tubs because their values align with our own. Their commitment to American craftsmanship, quality, affordability, and customer satisfaction gives us the confidence to stand behind every hot tub we sell. We believe our customers deserve exceptional quality without the premium price tag, and Generation Hot Tubs delivers just that.&rdquo;</p>
+          <cite>Stephanie Thompson &middot; Ohio Hot Tub Warehouse</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section class="band" id="faq">
     <div class="wrap">
@@ -1014,10 +999,6 @@ html { scroll-behavior: auto; }
         <details>
           <summary>Are there still dealer spots?</summary>
           <div class="a">Yes. We are adding just 10 more dealers, and we are nearing production capacity, so we are selective. If it looks like a fit, talk to us soon.</div>
-        </details>
-        <details>
-          <summary>What is the new dealer offer?</summary>
-          <div class="a">Buy 11 spas and the 12th, a GH500 or GH550, is free. Or buy 15 and the 16th, a Silent or a Boomer, is free. We go through how it works when we talk.</div>
         </details>
         <details>
           <summary>What kind of dealer are you looking for?</summary>
