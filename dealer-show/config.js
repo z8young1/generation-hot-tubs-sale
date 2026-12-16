@@ -36,8 +36,10 @@ window.GHT = {
   // Factory, contact
   address1: "300 Garfield Street",
   address2: "McMinnville, TN 37110",
-  phone: "931-414-2908",
-  phoneHref: "tel:+19314142908",
+  // Rich Thompson, US Sales Manager, is the phone contact on every page.
+  // Later, Kevin may add a factory extension that rings Rich. If so, change these two lines (and nothing else).
+  phone: "(440) 667-4243",
+  phoneHref: "tel:+14406674243",
   privacyUrl: "https://generationhottubs.com/privacy-notice/",
   siteUrl: "https://generationhottubs.com/"
 };

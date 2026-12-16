@@ -12,7 +12,7 @@ these pages is in `dealer.css`. No build step: open the files, or upload the fol
 | `thank-you.html` | After the before-the-show form; has an "Add the show to my calendar" button | `/dealer-show/thank-you/` |
 | `at-the-show.html` | During the show (phone first, live "floor open now" strip in Eastern time) | `/dealer-show/at-the-show/` |
 | `at-the-show-thank-you.html` | After the during-the-show form | `/dealer-show/at-the-show/thank-you/` |
-| `after-the-show.html` | After the show (has an extra "How many tubs do you sell a year?" question) | `/dealer-show/after-the-show/` |
+| `after-the-show.html` | After the show (has an extra "How many hot tubs do you sell a year?" question) | `/dealer-show/after-the-show/` |
 | `after-the-show-thank-you.html` | After the after-the-show form | `/dealer-show/after-the-show/thank-you/` |
 | `scan.html` | Where the booth QR code lands: four fields on one phone screen | `/dealer-show/scan/` |
 | `scan-thank-you.html` | After the QR form | `/dealer-show/scan/thank-you/` |
@@ -31,7 +31,7 @@ To go live:
 3. Run `python3 dealer-show/build-wp.py` and paste each bundle into its WordPress page (see below).
 
 With `preview: false` the form only moves to the thank-you page when the webhook answers with success. If the address is empty, the
-request fails, or it takes more than 8 seconds, the visitor sees "We could not send that just now. Please call us at 931-414-2908" and
+request fails, or it takes more than 8 seconds, the visitor sees "We could not send that just now. Please call Rich Thompson, US Sales Manager, at (440) 667-4243" and
 stays on the form. A lead is never silently dropped. (One catch: a visitor can see that message even when the webhook did receive the
 lead, if the webhook's reply is blocked by the browser. A duplicate is better than a lost lead, so this is on purpose.)
 
@@ -41,7 +41,7 @@ and `revealScriptUrl` (the Website Reveal script address).
 ## What each form sends
 
 One flat JSON object, so every key maps onto a GoHighLevel field: `first_name`, `last_name`, `full_name`, `business_name`,
-`city_state`, `phone` (+1 format), `email`, `tubs_per_year` (only filled on the after-the-show form), `consent`, `form_name`,
+`city_state`, `phone` (+1 format), `email`, `tubs_per_year` (only filled on the after-the-show form), `pricing_request` ("Yes" when the dealer ticked "Send me dealer pricing", else "No"; the tag `dealer-pricing-request` is added too), `consent`, `form_name`,
 `lead_source`, `event` ("The Pool & Spa Show 2027"), `page_url`, `submitted_at`, `tags`, plus `utm_source`, `utm_medium`,
 `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `gclid`, `ttclid`.
 
@@ -61,7 +61,7 @@ The QR page has one "Your name" box; the first word becomes `first_name` and the
 - Show dates, floor hours, booth number, address, phone: `config.js`. The hours table, countdown, live status and calendar file all read from it.
 - Wording: edit the HTML directly.
 - Dealer testimonials: two real quotes (Tony Williams, Outside In Leisure Products; Stephanie Thompson, Ohio Hot Tub Warehouse) are in the `#dealers` section of `index.html`, `at-the-show.html` and `after-the-show.html`. Keep them word for word and change all three together. Never invent one.
-- The free tub offer (buy 11 get the 12th, buy 16 get the 17th) ends when the show closes, so `after-the-show.html` does not mention it.
+- The free hot tub offer (buy 11 get the 12th, buy 16 get the 17th) ends when the show closes, so `after-the-show.html` does not mention it.
 - Testing the live-status strip: while `preview` is true, add `?now=2027-01-27T11:00:00-05:00` to `at-the-show.html` to pretend it is that moment.
 
 ## Review link

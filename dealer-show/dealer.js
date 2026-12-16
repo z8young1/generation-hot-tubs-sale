@@ -161,13 +161,14 @@
       phone: lead.phone ? "+1" + lead.phone : "",
       email: lead.email || "",
       tubs_per_year: lead.tubs_per_year || "",
+      pricing_request: lead.pricing_request === "Yes" ? "Yes" : "No",
       consent: "Yes",
       form_name: f.name,
       lead_source: f.source,
       event: C.eventName || "",
       page_url: location.origin + (lead.page || location.pathname),
       submitted_at: lead.submittedAt || new Date().toISOString(),
-      tags: ["dealer-show-2027", f.tag].join(",")
+      tags: ["dealer-show-2027", f.tag].concat(lead.pricing_request === "Yes" ? ["dealer-pricing-request"] : []).join(",")
     };
     UTM_KEYS.forEach(function (k) { o[k] = utm[k] || ""; });
     return o;
@@ -241,7 +242,7 @@
     function fail() {
       if (btn) { btn.disabled = false; btn.textContent = btnText; }
       if (err) {
-        err.innerHTML = "We could not send that just now. Please call us at <a href=\"" + (C.phoneHref || "tel:+19314142908") + "\"><b>" + (C.phone || "931-414-2908") + "</b></a> and a team member will take your details.";
+        err.innerHTML = "We could not send that just now. Please call Rich Thompson, US Sales Manager, at <a href=\"" + (C.phoneHref || "tel:+14406674243") + "\"><b>" + (C.phone || "(440) 667-4243") + "</b></a> and a team member will take your details.";
         err.hidden = false;
         err.focus();
       }
@@ -260,6 +261,23 @@
       if (C.preview) { location.href = next; return; }
       if (!C.formEndpoint) { fail(); return; }
       sendLead(lead).then(function () { location.href = next; }, fail);
+    });
+  });
+
+  /* 8b. "Request pricing" buttons: tick the form's "Send me dealer pricing" box and jump to the form.
+        Works inside the combined review page too (it looks in the button's own page view). */
+  $$("[data-request-pricing]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var root = b.closest("[data-view]") || document;
+      var box = root.querySelector("form[data-dealer-form] input[name=pricing_request]");
+      if (!box) return;
+      box.checked = true;
+      var row = box.closest(".pricing-opt");
+      if (row) {
+        row.classList.remove("flash");
+        void row.offsetWidth;
+        row.classList.add("flash");
+      }
     });
   });
 
@@ -298,7 +316,7 @@
           "DTEND:" + iso(d.date + "T" + z(d.close) + ":00:00-05:00"),
           "SUMMARY:" + esc("The Pool & Spa Show: Generation Hot Tubs, Booth " + (C.booth || "")),
           "LOCATION:" + esc(loc),
-          "DESCRIPTION:" + esc("Drop by booth " + (C.booth || "") + " to meet the Generation Hot Tubs team. Floor hours are shown in your calendar's local time. Questions? " + (C.phone || "")),
+          "DESCRIPTION:" + esc("Drop by booth " + (C.booth || "") + " to meet the Generation Hot Tubs team. Floor hours are shown in your calendar's local time. Questions? Call Rich Thompson at " + (C.phone || "")),
           "END:VEVENT");
       });
       lines.push("END:VCALENDAR");
