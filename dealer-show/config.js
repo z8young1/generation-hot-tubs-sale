@@ -5,11 +5,11 @@
 window.GHT = {
   // PREVIEW SWITCH. While true, a form goes straight to its thank-you page and sends nothing.
   // Set to false (and fill in formEndpoint) before the pages go live.
-  preview: true,
+  preview: false,
 
   // Where lead data is POSTed as flat JSON (a GoHighLevel inbound webhook).
   // With preview false and this empty, a submit shows "please call us" and does NOT go to the thank-you page.
-  formEndpoint: "",
+  formEndpoint: "https://services.leadconnectorhq.com/hooks/opaag6b94UoGQNHdGYfw/webhook-trigger/616bb887-cf51-4d1f-8c26-4ceae204f1f7",
 
   // Optional tracking. Each one loads only when it is filled in.
   metaPixelId: "",
@@ -36,8 +36,10 @@ window.GHT = {
   // Factory, contact
   address1: "300 Garfield Street",
   address2: "McMinnville, TN 37110",
-  phone: "931-414-2908",
-  phoneHref: "tel:+19314142908",
+  // Rich Thompson, US Sales Manager, is the phone contact on every page.
+  // Later, Kevin may add a factory extension that rings Rich. If so, change these two lines (and nothing else).
+  phone: "(440) 667-4243",
+  phoneHref: "tel:+14406674243",
   privacyUrl: "https://generationhottubs.com/privacy-notice/",
   siteUrl: "https://generationhottubs.com/"
 };
